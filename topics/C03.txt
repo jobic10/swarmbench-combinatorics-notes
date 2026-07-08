@@ -1,0 +1,3947 @@
+In mathematics, a generating function is a representation of an infinite sequence of numbers as the coefficients of a formal power series. Generating functions are often expressed in closed form (rather than as a series), by some expression involving operations on the formal series. 
+There are various types of generating functions, including ordinary generating functions, exponential generating functions, Lambert series, Bell series, and Dirichlet series. Every sequence in principle has a generating function of each type (except that Lambert and Dirichlet series require indices to start at 1 rather than 0), but the ease with which they can be handled may differ considerably. The particular generating function, if any, that is most useful in a given context will depend upon the nature of the sequence and the details of the problem being addressed.
+Generating functions are sometimes called generating series, in that a series of terms can be said to be the generator of its sequence of term coefficients.
+
+
+== History ==
+Generating functions were first introduced by Abraham de Moivre in 1730, in order to solve the general linear recurrence problem.
+George Pólya writes in Mathematics and plausible reasoning:
+
+The name "generating function" is due to Laplace. Yet, without giving it a name, Euler used the device of generating functions long before Laplace [..]. He applied this mathematical tool to several problems in Combinatory Analysis and the Theory of Numbers.
+
+
+== Definition ==
+A generating function is a device somewhat similar to a bag. Instead of carrying many little objects detachedly, which could be embarrassing, we put them all in a bag, and then we have only one object to carry, the bag.
+A generating function is a clothesline on which we hang up a sequence of numbers for display.
+
+
+=== Convergence ===
+Unlike an ordinary series, the formal power series is not required to converge: in fact, the generating function is not actually regarded as a function, and the "variable" remains an indeterminate.  One can generalize to formal power series in more than one indeterminate, to encode information about infinite multi-dimensional arrays of numbers. Thus generating functions are not functions in the formal sense of a mapping from a domain to a codomain. 
+These expressions in terms of the indeterminate x may involve arithmetic operations, differentiation with respect to x and composition with (i.e., substitution into) other generating functions; since these operations are also defined for functions, the result looks like a function of x. Indeed, the closed form expression can often be interpreted as a function that can be evaluated at (sufficiently small) concrete values of x, and which has the formal series as its series expansion; this explains the designation "generating functions". However such interpretation is not required to be possible, because formal series are not required to give a convergent series when a nonzero numeric value is substituted for x. 
+
+
+=== Limitations ===
+Not all expressions that are meaningful as functions of x are meaningful as expressions designating formal series; for example, negative and fractional powers of x are examples of functions that do not have a corresponding formal power series.
+
+
+== Types ==
+
+
+=== Ordinary generating function (OGF) ===
+When the term generating function is used without qualification, it is usually taken to mean an ordinary generating function. The ordinary generating function of a sequence an is:
+
+  
+    
+      
+        G
+        (
+        
+          a
+          
+            n
+          
+        
+        ;
+        x
+        )
+        =
+        
+          ∑
+          
+            n
+            =
+            0
+          
+          
+            ∞
+          
+        
+        
+          a
+          
+            n
+          
+        
+        
+          x
+          
+            n
+          
+        
+        .
+      
+    
+    {\displaystyle G(a_{n};x)=\sum _{n=0}^{\infty }a_{n}x^{n}.}
+  
+
+If an is the probability mass function of a discrete random variable, then its ordinary generating function is called a probability-generating function.
+
+
+=== Exponential generating function (EGF) ===
+The exponential generating function of a sequence an is
+
+  
+    
+      
+        EG
+        ⁡
+        (
+        
+          a
+          
+            n
+          
+        
+        ;
+        x
+        )
+        =
+        
+          ∑
+          
+            n
+            =
+            0
+          
+          
+            ∞
+          
+        
+        
+          a
+          
+            n
+          
+        
+        
+          
+            
+              x
+              
+                n
+              
+            
+            
+              n
+              !
+            
+          
+        
+        .
+      
+    
+    {\displaystyle \operatorname {EG} (a_{n};x)=\sum _{n=0}^{\infty }a_{n}{\frac {x^{n}}{n!}}.}
+  
+
+Exponential generating functions are generally more convenient than ordinary generating functions for combinatorial enumeration problems that involve labelled objects.
+Another benefit of exponential generating functions is that they are useful in transferring linear recurrence relations to the realm of differential equations. For example, take the Fibonacci sequence {fn} that satisfies the linear recurrence relation fn+2 = fn+1 + fn. The corresponding exponential generating function has the form
+
+  
+    
+      
+        EF
+        ⁡
+        (
+        x
+        )
+        =
+        
+          ∑
+          
+            n
+            =
+            0
+          
+          
+            ∞
+          
+        
+        
+          
+            
+              f
+              
+                n
+              
+            
+            
+              n
+              !
+            
+          
+        
+        
+          x
+          
+            n
+          
+        
+      
+    
+    {\displaystyle \operatorname {EF} (x)=\sum _{n=0}^{\infty }{\frac {f_{n}}{n!}}x^{n}}
+  
+
+and its derivatives can readily be shown to satisfy the differential equation EF″(x) = EF′(x) + EF(x) as a direct analogue with the recurrence relation above. In this view, the factorial term n! is merely a counter-term to normalise the derivative operator acting on xn.
+
+
+=== Poisson generating function ===
+The Poisson generating function of a sequence an is
+
+  
+    
+      
+        PG
+        ⁡
+        (
+        
+          a
+          
+            n
+          
+        
+        ;
+        x
+        )
+        =
+        
+          ∑
+          
+            n
+            =
+            0
+          
+          
+            ∞
+          
+        
+        
+          a
+          
+            n
+          
+        
+        
+          e
+          
+            −
+            x
+          
+        
+        
+          
+            
+              x
+              
+                n
+              
+            
+            
+              n
+              !
+            
+          
+        
+        =
+        
+          e
+          
+            −
+            x
+          
+        
+        
+        EG
+        ⁡
+        (
+        
+          a
+          
+            n
+          
+        
+        ;
+        x
+        )
+        .
+      
+    
+    {\displaystyle \operatorname {PG} (a_{n};x)=\sum _{n=0}^{\infty }a_{n}e^{-x}{\frac {x^{n}}{n!}}=e^{-x}\,\operatorname {EG} (a_{n};x).}
+  
+
+
+=== Lambert series ===
+
+The Lambert series of a sequence an is
+
+  
+    
+      
+        LG
+        ⁡
+        (
+        
+          a
+          
+            n
+          
+        
+        ;
+        x
+        )
+        =
+        
+          ∑
+          
+            n
+            =
+            1
+          
+          
+            ∞
+          
+        
+        
+          a
+          
+            n
+          
+        
+        
+          
+            
+              x
+              
+                n
+              
+            
+            
+              1
+              −
+              
+                x
+                
+                  n
+                
+              
+            
+          
+        
+        .
+      
+    
+    {\displaystyle \operatorname {LG} (a_{n};x)=\sum _{n=1}^{\infty }a_{n}{\frac {x^{n}}{1-x^{n}}}.}
+  
+Note that in a Lambert series the index n starts at 1, not at 0, as the first term would otherwise be undefined. 
+The Lambert series coefficients in the power series expansions
+
+  
+    
+      
+        
+          b
+          
+            n
+          
+        
+        :=
+        [
+        
+          x
+          
+            n
+          
+        
+        ]
+        LG
+        ⁡
+        (
+        
+          a
+          
+            n
+          
+        
+        ;
+        x
+        )
+      
+    
+    {\displaystyle b_{n}:=[x^{n}]\operatorname {LG} (a_{n};x)}
+  
+for integers n ≥ 1 are related by the divisor sum
+
+  
+    
+      
+        
+          b
+          
+            n
+          
+        
+        =
+        
+          ∑
+          
+            d
+            
+              |
+            
+            n
+          
+        
+        
+          a
+          
+            d
+          
+        
+        .
+      
+    
+    {\displaystyle b_{n}=\sum _{d|n}a_{d}.}
+  
+The main article provides several more classical, or at least well-known examples related to special arithmetic functions in number theory. As an example of a Lambert series identity not given in the main article, we can show that for |x|, |xq| < 1 we have that 
+  
+    
+      
+        
+          ∑
+          
+            n
+            =
+            1
+          
+          
+            ∞
+          
+        
+        
+          
+            
+              
+                q
+                
+                  n
+                
+              
+              
+                x
+                
+                  n
+                
+              
+            
+            
+              1
+              −
+              
+                x
+                
+                  n
+                
+              
+            
+          
+        
+        =
+        
+          ∑
+          
+            n
+            =
+            1
+          
+          
+            ∞
+          
+        
+        
+          
+            
+              
+                q
+                
+                  n
+                
+              
+              
+                x
+                
+                  
+                    n
+                    
+                      2
+                    
+                  
+                
+              
+            
+            
+              1
+              −
+              q
+              
+                x
+                
+                  n
+                
+              
+            
+          
+        
+        +
+        
+          ∑
+          
+            n
+            =
+            1
+          
+          
+            ∞
+          
+        
+        
+          
+            
+              
+                q
+                
+                  n
+                
+              
+              
+                x
+                
+                  n
+                  (
+                  n
+                  +
+                  1
+                  )
+                
+              
+            
+            
+              1
+              −
+              
+                x
+                
+                  n
+                
+              
+            
+          
+        
+        ,
+      
+    
+    {\displaystyle \sum _{n=1}^{\infty }{\frac {q^{n}x^{n}}{1-x^{n}}}=\sum _{n=1}^{\infty }{\frac {q^{n}x^{n^{2}}}{1-qx^{n}}}+\sum _{n=1}^{\infty }{\frac {q^{n}x^{n(n+1)}}{1-x^{n}}},}
+  
+
+where we have the special case identity for the generating function of the divisor function, d(n) ≡ σ0(n), given by
+  
+    
+      
+        
+          ∑
+          
+            n
+            =
+            1
+          
+          
+            ∞
+          
+        
+        
+          
+            
+              x
+              
+                n
+              
+            
+            
+              1
+              −
+              
+                x
+                
+                  n
+                
+              
+            
+          
+        
+        =
+        
+          ∑
+          
+            n
+            =
+            1
+          
+          
+            ∞
+          
+        
+        
+          
+            
+              
+                x
+                
+                  
+                    n
+                    
+                      2
+                    
+                  
+                
+              
+              
+                (
+                
+                  1
+                  +
+                  
+                    x
+                    
+                      n
+                    
+                  
+                
+                )
+              
+            
+            
+              1
+              −
+              
+                x
+                
+                  n
+                
+              
+            
+          
+        
+        .
+      
+    
+    {\displaystyle \sum _{n=1}^{\infty }{\frac {x^{n}}{1-x^{n}}}=\sum _{n=1}^{\infty }{\frac {x^{n^{2}}\left(1+x^{n}\right)}{1-x^{n}}}.}
+  
+
+
+=== Bell series ===
+The Bell series of a sequence an is an expression in terms of both an indeterminate x and a prime p and is given by:
+
+  
+    
+      
+        
+          BG
+          
+            p
+          
+        
+        ⁡
+        (
+        
+          a
+          
+            n
+          
+        
+        ;
+        x
+        )
+        =
+        
+          ∑
+          
+            n
+            =
+            0
+          
+          
+            ∞
+          
+        
+        
+          a
+          
+            
+              p
+              
+                n
+              
+            
+          
+        
+        
+          x
+          
+            n
+          
+        
+        .
+      
+    
+    {\displaystyle \operatorname {BG} _{p}(a_{n};x)=\sum _{n=0}^{\infty }a_{p^{n}}x^{n}.}
+  
+
+
+=== Dirichlet series generating functions (DGFs) ===
+Formal Dirichlet series are often classified as generating functions, although they are not strictly formal power series. The Dirichlet series generating function of a sequence an is:
+
+  
+    
+      
+        DG
+        ⁡
+        (
+        
+          a
+          
+            n
+          
+        
+        ;
+        s
+        )
+        =
+        
+          ∑
+          
+            n
+            =
+            1
+          
+          
+            ∞
+          
+        
+        
+          
+            
+              a
+              
+                n
+              
+            
+            
+              n
+              
+                s
+              
+            
+          
+        
+        .
+      
+    
+    {\displaystyle \operatorname {DG} (a_{n};s)=\sum _{n=1}^{\infty }{\frac {a_{n}}{n^{s}}}.}
+  
+
+The Dirichlet series generating function is especially useful when an is a multiplicative function, in which case it has an Euler product expression in terms of the function's Bell series:
+
+  
+    
+      
+        DG
+        ⁡
+        (
+        
+          a
+          
+            n
+          
+        
+        ;
+        s
+        )
+        =
+        
+          ∏
+          
+            p
+          
+        
+        
+          BG
+          
+            p
+          
+        
+        ⁡
+        (
+        
+          a
+          
+            n
+          
+        
+        ;
+        
+          p
+          
+            −
+            s
+          
+        
+        )
+        
+        .
+      
+    
+    {\displaystyle \operatorname {DG} (a_{n};s)=\prod _{p}\operatorname {BG} _{p}(a_{n};p^{-s})\,.}
+  
+
+If an is a Dirichlet character then its Dirichlet series generating function is called a Dirichlet L-series. We also have a relation between the pair of coefficients in the Lambert series expansions above and their DGFs. Namely, we can prove that:
+
+  
+    
+      
+        [
+        
+          x
+          
+            n
+          
+        
+        ]
+        LG
+        ⁡
+        (
+        
+          a
+          
+            n
+          
+        
+        ;
+        x
+        )
+        =
+        
+          b
+          
+            n
+          
+        
+      
+    
+    {\displaystyle [x^{n}]\operatorname {LG} (a_{n};x)=b_{n}}
+  
+if and only if
+
+  
+    
+      
+        DG
+        ⁡
+        (
+        
+          a
+          
+            n
+          
+        
+        ;
+        s
+        )
+        ζ
+        (
+        s
+        )
+        =
+        DG
+        ⁡
+        (
+        
+          b
+          
+            n
+          
+        
+        ;
+        s
+        )
+        ,
+      
+    
+    {\displaystyle \operatorname {DG} (a_{n};s)\zeta (s)=\operatorname {DG} (b_{n};s),}
+  
+where ζ(s) is the Riemann zeta function.
+The sequence ak generated by a Dirichlet series generating function (DGF) corresponding to:
+  
+    
+      
+        DG
+        ⁡
+        (
+        
+          a
+          
+            k
+          
+        
+        ;
+        s
+        )
+        =
+        ζ
+        (
+        s
+        
+          )
+          
+            m
+          
+        
+      
+    
+    {\displaystyle \operatorname {DG} (a_{k};s)=\zeta (s)^{m}}
+  
+has the ordinary generating function:
+  
+    
+      
+        
+          ∑
+          
+            k
+            =
+            1
+          
+          
+            k
+            =
+            n
+          
+        
+        
+          a
+          
+            k
+          
+        
+        
+          x
+          
+            k
+          
+        
+        =
+        x
+        +
+        
+          
+            
+              (
+            
+            
+              m
+              1
+            
+            
+              )
+            
+          
+        
+        
+          ∑
+          
+            2
+            ≤
+            a
+            ≤
+            n
+          
+        
+        
+          x
+          
+            a
+          
+        
+        +
+        
+          
+            
+              (
+            
+            
+              m
+              2
+            
+            
+              )
+            
+          
+        
+        
+          
+            
+              
+                ∑
+                
+                  a
+                  =
+                  2
+                
+                
+                  ∞
+                
+              
+              
+                ∑
+                
+                  b
+                  =
+                  2
+                
+                
+                  ∞
+                
+              
+            
+            
+              a
+              b
+              ≤
+              n
+            
+          
+        
+        
+          x
+          
+            a
+            b
+          
+        
+        +
+        
+          
+            
+              (
+            
+            
+              m
+              3
+            
+            
+              )
+            
+          
+        
+        
+          
+            
+              
+                ∑
+                
+                  a
+                  =
+                  2
+                
+                
+                  ∞
+                
+              
+              
+                ∑
+                
+                  c
+                  =
+                  2
+                
+                
+                  ∞
+                
+              
+              
+                ∑
+                
+                  b
+                  =
+                  2
+                
+                
+                  ∞
+                
+              
+            
+            
+              a
+              b
+              c
+              ≤
+              n
+            
+          
+        
+        
+          x
+          
+            a
+            b
+            c
+          
+        
+        +
+        
+          
+            
+              (
+            
+            
+              m
+              4
+            
+            
+              )
+            
+          
+        
+        
+          
+            
+              
+                ∑
+                
+                  a
+                  =
+                  2
+                
+                
+                  ∞
+                
+              
+              
+                ∑
+                
+                  b
+                  =
+                  2
+                
+                
+                  ∞
+                
+              
+              
+                ∑
+                
+                  c
+                  =
+                  2
+                
+                
+                  ∞
+                
+              
+              
+                ∑
+                
+                  d
+                  =
+                  2
+                
+                
+                  ∞
+                
+              
+            
+            
+              a
+              b
+              c
+              d
+              ≤
+              n
+            
+          
+        
+        
+          x
+          
+            a
+            b
+            c
+            d
+          
+        
+        +
+        ⋯
+      
+    
+    {\displaystyle \sum _{k=1}^{k=n}a_{k}x^{k}=x+{\binom {m}{1}}\sum _{2\leq a\leq n}x^{a}+{\binom {m}{2}}{\underset {ab\leq n}{\sum _{a=2}^{\infty }\sum _{b=2}^{\infty }}}x^{ab}+{\binom {m}{3}}{\underset {abc\leq n}{\sum _{a=2}^{\infty }\sum _{c=2}^{\infty }\sum _{b=2}^{\infty }}}x^{abc}+{\binom {m}{4}}{\underset {abcd\leq n}{\sum _{a=2}^{\infty }\sum _{b=2}^{\infty }\sum _{c=2}^{\infty }\sum _{d=2}^{\infty }}}x^{abcd}+\cdots }
+  
+
+
+=== Polynomial sequence generating functions ===
+The idea of generating functions can be extended to sequences of other objects. Thus, for example, polynomial sequences of binomial type are generated by:
+
+  
+    
+      
+        
+          e
+          
+            x
+            f
+            (
+            t
+            )
+          
+        
+        =
+        
+          ∑
+          
+            n
+            =
+            0
+          
+          
+            ∞
+          
+        
+        
+          
+            
+              
+                p
+                
+                  n
+                
+              
+              (
+              x
+              )
+            
+            
+              n
+              !
+            
+          
+        
+        
+          t
+          
+            n
+          
+        
+      
+    
+    {\displaystyle e^{xf(t)}=\sum _{n=0}^{\infty }{\frac {p_{n}(x)}{n!}}t^{n}}
+  
+where pn(x) is a sequence of polynomials and f(t) is a function of a certain form. Sheffer sequences are generated in a similar way. See the main article generalized Appell polynomials for more information.
+Examples of polynomial sequences generated by more complex generating functions include:
+
+Appell polynomials
+Chebyshev polynomials
+Difference polynomials
+Generalized Appell polynomials
+q-difference polynomials
+
+
+=== Other generating functions ===
+Other sequences generated by more complex generating functions include:
+
+Double exponential generating functions
+Hadamard products of generating functions and diagonal generating functions, and their corresponding integral transformations
+
+
+==== Convolution polynomials ====
+Knuth's article titled "Convolution Polynomials" defines a generalized class of convolution polynomial sequences by their special generating functions of the form
+
+  
+    
+      
+        F
+        (
+        z
+        
+          )
+          
+            x
+          
+        
+        =
+        exp
+        ⁡
+        
+          
+            (
+          
+        
+        x
+        log
+        ⁡
+        F
+        (
+        z
+        )
+        
+          
+            )
+          
+        
+        =
+        
+          ∑
+          
+            n
+            =
+            0
+          
+          
+            ∞
+          
+        
+        
+          f
+          
+            n
+          
+        
+        (
+        x
+        )
+        
+          z
+          
+            n
+          
+        
+        ,
+      
+    
+    {\displaystyle F(z)^{x}=\exp {\bigl (}x\log F(z){\bigr )}=\sum _{n=0}^{\infty }f_{n}(x)z^{n},}
+  
+
+for some analytic function F with a power series expansion such that F(0) = 1.
+We say that a family of polynomials, f0, f1, f2, ..., forms a convolution family if deg fn ≤ n and if the following convolution condition holds for all x, y and for all n ≥ 0:
+
+  
+    
+      
+        
+          f
+          
+            n
+          
+        
+        (
+        x
+        +
+        y
+        )
+        =
+        
+          f
+          
+            n
+          
+        
+        (
+        x
+        )
+        
+          f
+          
+            0
+          
+        
+        (
+        y
+        )
+        +
+        
+          f
+          
+            n
+            −
+            1
+          
+        
+        (
+        x
+        )
+        
+          f
+          
+            1
+          
+        
+        (
+        y
+        )
+        +
+        ⋯
+        +
+        
+          f
+          
+            1
+          
+        
+        (
+        x
+        )
+        
+          f
+          
+            n
+            −
+            1
+          
+        
+        (
+        y
+        )
+        +
+        
+          f
+          
+            0
+          
+        
+        (
+        x
+        )
+        
+          f
+          
+            n
+          
+        
+        (
+        y
+        )
+        .
+      
+    
+    {\displaystyle f_{n}(x+y)=f_{n}(x)f_{0}(y)+f_{n-1}(x)f_{1}(y)+\cdots +f_{1}(x)f_{n-1}(y)+f_{0}(x)f_{n}(y).}
+  
+
+We see that for non-identically zero convolution families, this definition is equivalent to requiring that the sequence have an ordinary generating function of the first form given above.
+A sequence of convolution polynomials defined in the notation above has the following properties:
+
+The sequence n! · fn(x) is of binomial type
+Special values of the sequence include fn(1) = [zn] F(z) and fn(0) = δn,0, and
+For arbitrary (fixed) 
+  
+    
+      
+        x
+        ,
+        y
+        ,
+        t
+        ∈
+        
+          C
+        
+      
+    
+    {\displaystyle x,y,t\in \mathbb {C} }
+  
+, these polynomials satisfy convolution formulas of the form
+
+  
+    
+      
+        
+          
+            
+              
+                
+                  f
+                  
+                    n
+                  
+                
+                (
+                x
+                +
+                y
+                )
+              
+              
+                
+                =
+                
+                  ∑
+                  
+                    k
+                    =
+                    0
+                  
+                  
+                    n
+                  
+                
+                
+                  f
+                  
+                    k
+                  
+                
+                (
+                x
+                )
+                
+                  f
+                  
+                    n
+                    −
+                    k
+                  
+                
+                (
+                y
+                )
+              
+            
+            
+              
+                
+                  f
+                  
+                    n
+                  
+                
+                (
+                2
+                x
+                )
+              
+              
+                
+                =
+                
+                  ∑
+                  
+                    k
+                    =
+                    0
+                  
+                  
+                    n
+                  
+                
+                
+                  f
+                  
+                    k
+                  
+                
+                (
+                x
+                )
+                
+                  f
+                  
+                    n
+                    −
+                    k
+                  
+                
+                (
+                x
+                )
+              
+            
+            
+              
+                x
+                n
+                
+                  f
+                  
+                    n
+                  
+                
+                (
+                x
+                +
+                y
+                )
+              
+              
+                
+                =
+                (
+                x
+                +
+                y
+                )
+                
+                  ∑
+                  
+                    k
+                    =
+                    0
+                  
+                  
+                    n
+                  
+                
+                k
+                
+                  f
+                  
+                    k
+                  
+                
+                (
+                x
+                )
+                
+                  f
+                  
+                    n
+                    −
+                    k
+                  
+                
+                (
+                y
+                )
+              
+            
+            
+              
+                
+                  
+                    
+                      (
+                      x
+                      +
+                      y
+                      )
+                      
+                        f
+                        
+                          n
+                        
+                      
+                      (
+                      x
+                      +
+                      y
+                      +
+                      t
+                      n
+                      )
+                    
+                    
+                      x
+                      +
+                      y
+                      +
+                      t
+                      n
+                    
+                  
+                
+              
+              
+                
+                =
+                
+                  ∑
+                  
+                    k
+                    =
+                    0
+                  
+                  
+                    n
+                  
+                
+                
+                  
+                    
+                      x
+                      
+                        f
+                        
+                          k
+                        
+                      
+                      (
+                      x
+                      +
+                      t
+                      k
+                      )
+                    
+                    
+                      x
+                      +
+                      t
+                      k
+                    
+                  
+                
+                
+                  
+                    
+                      y
+                      
+                        f
+                        
+                          n
+                          −
+                          k
+                        
+                      
+                      (
+                      y
+                      +
+                      t
+                      (
+                      n
+                      −
+                      k
+                      )
+                      )
+                    
+                    
+                      y
+                      +
+                      t
+                      (
+                      n
+                      −
+                      k
+                      )
+                    
+                  
+                
+                .
+              
+            
+          
+        
+      
+    
+    {\displaystyle {\begin{aligned}f_{n}(x+y)&=\sum _{k=0}^{n}f_{k}(x)f_{n-k}(y)\\f_{n}(2x)&=\sum _{k=0}^{n}f_{k}(x)f_{n-k}(x)\\xnf_{n}(x+y)&=(x+y)\sum _{k=0}^{n}kf_{k}(x)f_{n-k}(y)\\{\frac {(x+y)f_{n}(x+y+tn)}{x+y+tn}}&=\sum _{k=0}^{n}{\frac {xf_{k}(x+tk)}{x+tk}}{\frac {yf_{n-k}(y+t(n-k))}{y+t(n-k)}}.\end{aligned}}}
+  
+
+For a fixed non-zero parameter 
+  
+    
+      
+        t
+        ∈
+        
+          C
+        
+      
+    
+    {\displaystyle t\in \mathbb {C} }
+  
+, we have modified generating functions for these convolution polynomial sequences given by
+
+  
+    
+      
+        
+          
+            
+              z
+              
+                F
+                
+                  n
+                
+              
+              (
+              x
+              +
+              t
+              n
+              )
+            
+            
+              (
+              x
+              +
+              t
+              n
+              )
+            
+          
+        
+        =
+        
+          [
+          
+            z
+            
+              n
+            
+          
+          ]
+        
+        
+          
+            
+              F
+            
+          
+          
+            t
+          
+        
+        (
+        z
+        
+          )
+          
+            x
+          
+        
+        ,
+      
+    
+    {\displaystyle {\frac {zF_{n}(x+tn)}{(x+tn)}}=\left[z^{n}\right]{\mathcal {F}}_{t}(z)^{x},}
+  
+
+where 𝓕t(z) is implicitly defined by a functional equation of the form 𝓕t(z) = F(x𝓕t(z)t). Moreover, we can use matrix methods (as in the reference) to prove that given two convolution polynomial sequences, ⟨ fn(x) ⟩ and ⟨ gn(x) ⟩, with respective corresponding generating functions, F(z)x and G(z)x, then for arbitrary t we have the identity
+
+  
+    
+      
+        
+          [
+          
+            z
+            
+              n
+            
+          
+          ]
+        
+        
+          
+            (
+            
+              G
+              (
+              z
+              )
+              F
+              
+                (
+                
+                  z
+                  G
+                  (
+                  z
+                  
+                    )
+                    
+                      t
+                    
+                  
+                
+                )
+              
+            
+            )
+          
+          
+            x
+          
+        
+        =
+        
+          ∑
+          
+            k
+            =
+            0
+          
+          
+            n
+          
+        
+        
+          F
+          
+            k
+          
+        
+        (
+        x
+        )
+        
+          G
+          
+            n
+            −
+            k
+          
+        
+        (
+        x
+        +
+        t
+        k
+        )
+        .
+      
+    
+    {\displaystyle \left[z^{n}\right]\left(G(z)F\left(zG(z)^{t}\right)\right)^{x}=\sum _{k=0}^{n}F_{k}(x)G_{n-k}(x+tk).}
+  
+
+Examples of convolution polynomial sequences include the binomial power series, 𝓑t(z) = 1 + z𝓑t(z)t, so-termed tree polynomials, the Bell numbers, B(n), the Laguerre polynomials, and the Stirling convolution polynomials.
+
+
+== Ordinary generating functions ==
+
+
+=== Examples for simple sequences ===
+Polynomials are a special case of ordinary generating functions, corresponding to finite sequences, or equivalently sequences that vanish after a certain point. These are important in that many finite sequences can usefully be interpreted as generating functions, such as the Poincaré polynomial and others.
+A fundamental generating function is that of the constant sequence 1, 1, 1, 1, 1, 1, 1, 1, 1, ..., whose ordinary generating function is the geometric series
+
+  
+    
+      
+        
+          ∑
+          
+            n
+            =
+            0
+          
+          
+            ∞
+          
+        
+        
+          x
+          
+            n
+          
+        
+        =
+        
+          
+            1
+            
+              1
+              −
+              x
+            
+          
+        
+        .
+      
+    
+    {\displaystyle \sum _{n=0}^{\infty }x^{n}={\frac {1}{1-x}}.}
+  
+
+The left-hand side is the Maclaurin series expansion of the right-hand side. Alternatively, the equality can be justified by multiplying the power series on the left by 1 − x, and checking that the result is the constant power series 1 (in other words, that all coefficients except the one of x0 are equal to 0). Moreover, there can be no other power series with this property. The left-hand side therefore designates the multiplicative inverse of 1 − x in the ring of power series.
+Expressions for the ordinary generating function of other sequences are easily derived from this one. For instance, the substitution x → ax gives the generating function for the geometric sequence 1, a, a2, a3, ... for any constant a:
+
+  
+    
+      
+        
+          ∑
+          
+            n
+            =
+            0
+          
+          
+            ∞
+          
+        
+        (
+        a
+        x
+        
+          )
+          
+            n
+          
+        
+        =
+        
+          
+            1
+            
+              1
+              −
+              a
+              x
+            
+          
+        
+        .
+      
+    
+    {\displaystyle \sum _{n=0}^{\infty }(ax)^{n}={\frac {1}{1-ax}}.}
+  
+
+(The equality also follows directly from the fact that the left-hand side is the Maclaurin series expansion of the right-hand side.) In particular,
+
+  
+    
+      
+        
+          ∑
+          
+            n
+            =
+            0
+          
+          
+            ∞
+          
+        
+        (
+        −
+        1
+        
+          )
+          
+            n
+          
+        
+        
+          x
+          
+            n
+          
+        
+        =
+        
+          
+            1
+            
+              1
+              +
+              x
+            
+          
+        
+        .
+      
+    
+    {\displaystyle \sum _{n=0}^{\infty }(-1)^{n}x^{n}={\frac {1}{1+x}}.}
+  
+
+One can also introduce regular gaps in the sequence by replacing x by some power of x, so for instance for the sequence 1, 0, 1, 0, 1, 0, 1, 0, ... (which skips over x, x3, x5, ...) one gets the generating function
+
+  
+    
+      
+        
+          ∑
+          
+            n
+            =
+            0
+          
+          
+            ∞
+          
+        
+        
+          x
+          
+            2
+            n
+          
+        
+        =
+        
+          
+            1
+            
+              1
+              −
+              
+                x
+                
+                  2
+                
+              
+            
+          
+        
+        .
+      
+    
+    {\displaystyle \sum _{n=0}^{\infty }x^{2n}={\frac {1}{1-x^{2}}}.}
+  
+
+By squaring the initial generating function, or by finding the derivative of both sides with respect to x and making a change of running variable n → n + 1, one sees that the coefficients form the sequence 1, 2, 3, 4, 5, ..., so one has
+
+  
+    
+      
+        
+          ∑
+          
+            n
+            =
+            0
+          
+          
+            ∞
+          
+        
+        (
+        n
+        +
+        1
+        )
+        
+          x
+          
+            n
+          
+        
+        =
+        
+          
+            1
+            
+              (
+              1
+              −
+              x
+              
+                )
+                
+                  2
+                
+              
+            
+          
+        
+        ,
+      
+    
+    {\displaystyle \sum _{n=0}^{\infty }(n+1)x^{n}={\frac {1}{(1-x)^{2}}},}
+  
+
+and the third power has as coefficients the triangular numbers 1, 3, 6, 10, 15, 21, ... whose term n is the binomial coefficient (n + 22), so that
+
+  
+    
+      
+        
+          ∑
+          
+            n
+            =
+            0
+          
+          
+            ∞
+          
+        
+        
+          
+            
+              (
+            
+            
+              
+                n
+                +
+                2
+              
+              2
+            
+            
+              )
+            
+          
+        
+        
+          x
+          
+            n
+          
+        
+        =
+        
+          
+            1
+            
+              (
+              1
+              −
+              x
+              
+                )
+                
+                  3
+                
+              
+            
+          
+        
+        .
+      
+    
+    {\displaystyle \sum _{n=0}^{\infty }{\binom {n+2}{2}}x^{n}={\frac {1}{(1-x)^{3}}}.}
+  
+
+More generally, for any non-negative integer k and non-zero real value a, it is true that
+
+  
+    
+      
+        
+          ∑
+          
+            n
+            =
+            0
+          
+          
+            ∞
+          
+        
+        
+          a
+          
+            n
+          
+        
+        
+          
+            
+              (
+            
+            
+              
+                n
+                +
+                k
+              
+              k
+            
+            
+              )
+            
+          
+        
+        
+          x
+          
+            n
+          
+        
+        =
+        
+          
+            1
+            
+              (
+              1
+              −
+              a
+              x
+              
+                )
+                
+                  k
+                  +
+                  1
+                
+              
+            
+          
+        
+        
+        .
+      
+    
+    {\displaystyle \sum _{n=0}^{\infty }a^{n}{\binom {n+k}{k}}x^{n}={\frac {1}{(1-ax)^{k+1}}}\,.}
+  
+
+Since
+
+  
+    
+      
+        2
+        
+          
+            
+              (
+            
+            
+              
+                n
+                +
+                2
+              
+              2
+            
+            
+              )
+            
+          
+        
+        −
+        3
+        
+          
+            
+              (
+            
+            
+              
+                n
+                +
+                1
+              
+              1
+            
+            
+              )
+            
+          
+        
+        +
+        
+          
+            
+              (
+            
+            
+              n
+              0
+            
+            
+              )
+            
+          
+        
+        =
+        2
+        
+          
+            
+              (
+              n
+              +
+              1
+              )
+              (
+              n
+              +
+              2
+              )
+            
+            2
+          
+        
+        −
+        3
+        (
+        n
+        +
+        1
+        )
+        +
+        1
+        =
+        
+          n
+          
+            2
+          
+        
+        ,
+      
+    
+    {\displaystyle 2{\binom {n+2}{2}}-3{\binom {n+1}{1}}+{\binom {n}{0}}=2{\frac {(n+1)(n+2)}{2}}-3(n+1)+1=n^{2},}
+  
+
+one can find the ordinary generating function for the sequence 0, 1, 4, 9, 16, ... of square numbers by linear combination of binomial-coefficient generating sequences:
+
+  
+    
+      
+        G
+        (
+        
+          n
+          
+            2
+          
+        
+        ;
+        x
+        )
+        =
+        
+          ∑
+          
+            n
+            =
+            0
+          
+          
+            ∞
+          
+        
+        
+          n
+          
+            2
+          
+        
+        
+          x
+          
+            n
+          
+        
+        =
+        
+          
+            2
+            
+              (
+              1
+              −
+              x
+              
+                )
+                
+                  3
+                
+              
+            
+          
+        
+        −
+        
+          
+            3
+            
+              (
+              1
+              −
+              x
+              
+                )
+                
+                  2
+                
+              
+            
+          
+        
+        +
+        
+          
+            1
+            
+              1
+              −
+              x
+            
+          
+        
+        =
+        
+          
+            
+              x
+              (
+              x
+              +
+              1
+              )
+            
+            
+              (
+              1
+              −
+              x
+              
+                )
+                
+                  3
+                
+              
+            
+          
+        
+        .
+      
+    
+    {\displaystyle G(n^{2};x)=\sum _{n=0}^{\infty }n^{2}x^{n}={\frac {2}{(1-x)^{3}}}-{\frac {3}{(1-x)^{2}}}+{\frac {1}{1-x}}={\frac {x(x+1)}{(1-x)^{3}}}.}
+  
+
+We may also expand alternately to generate this same sequence of squares as a sum of derivatives of the geometric series in the following form:
+
+  
+    
+      
+        
+          
+            
+              
+                G
+                (
+                
+                  n
+                  
+                    2
+                  
+                
+                ;
+                x
+                )
+              
+              
+                
+                =
+                
+                  ∑
+                  
+                    n
+                    =
+                    0
+                  
+                  
+                    ∞
+                  
+                
+                
+                  n
+                  
+                    2
+                  
+                
+                
+                  x
+                  
+                    n
+                  
+                
+              
+            
+            
+              
+              
+                
+                =
+                
+                  ∑
+                  
+                    n
+                    =
+                    0
+                  
+                  
+                    ∞
+                  
+                
+                n
+                (
+                n
+                −
+                1
+                )
+                
+                  x
+                  
+                    n
+                  
+                
+                +
+                
+                  ∑
+                  
+                    n
+                    =
+                    0
+                  
+                  
+                    ∞
+                  
+                
+                n
+                
+                  x
+                  
+                    n
+                  
+                
+              
+            
+            
+              
+              
+                
+                =
+                
+                  x
+                  
+                    2
+                  
+                
+                
+                  D
+                  
+                    2
+                  
+                
+                
+                  [
+                  
+                    
+                      1
+                      
+                        1
+                        −
+                        x
+                      
+                    
+                  
+                  ]
+                
+                +
+                x
+                D
+                
+                  [
+                  
+                    
+                      1
+                      
+                        1
+                        −
+                        x
+                      
+                    
+                  
+                  ]
+                
+              
+            
+            
+              
+              
+                
+                =
+                
+                  
+                    
+                      2
+                      
+                        x
+                        
+                          2
+                        
+                      
+                    
+                    
+                      (
+                      1
+                      −
+                      x
+                      
+                        )
+                        
+                          3
+                        
+                      
+                    
+                  
+                
+                +
+                
+                  
+                    x
+                    
+                      (
+                      1
+                      −
+                      x
+                      
+                        )
+                        
+                          2
+                        
+                      
+                    
+                  
+                
+                =
+                
+                  
+                    
+                      x
+                      (
+                      x
+                      +
+                      1
+                      )
+                    
+                    
+                      (
+                      1
+                      −
+                      x
+                      
+                        )
+                        
+                          3
+                        
+                      
+                    
+                  
+                
+                .
+              
+            
+          
+        
+      
+    
+    {\displaystyle {\begin{aligned}G(n^{2};x)&=\sum _{n=0}^{\infty }n^{2}x^{n}\\[4px]&=\sum _{n=0}^{\infty }n(n-1)x^{n}+\sum _{n=0}^{\infty }nx^{n}\\[4px]&=x^{2}D^{2}\left[{\frac {1}{1-x}}\right]+xD\left[{\frac {1}{1-x}}\right]\\[4px]&={\frac {2x^{2}}{(1-x)^{3}}}+{\frac {x}{(1-x)^{2}}}={\frac {x(x+1)}{(1-x)^{3}}}.\end{aligned}}}
+  
+
+By induction, we can similarly show for positive integers m ≥ 1 that
+
+  
+    
+      
+        
+          n
+          
+            m
+          
+        
+        =
+        
+          ∑
+          
+            j
+            =
+            0
+          
+          
+            m
+          
+        
+        
+          
+            {
+            
+              
+                
+                  m
+                
+              
+              
+                
+                  j
+                
+              
+            
+            }
+          
+        
+        
+          
+            
+              n
+              !
+            
+            
+              (
+              n
+              −
+              j
+              )
+              !
+            
+          
+        
+        ,
+      
+    
+    {\displaystyle n^{m}=\sum _{j=0}^{m}{\begin{Bmatrix}m\\j\end{Bmatrix}}{\frac {n!}{(n-j)!}},}
+  
+
+where {nk} denote the Stirling numbers of the second kind and where the generating function
+
+  
+    
+      
+        
+          ∑
+          
+            n
+            =
+            0
+          
+          
+            ∞
+          
+        
+        
+          
+            
+              n
+              !
+            
+            
+              (
+              n
+              −
+              j
+              )
+              !
+            
+          
+        
+        
+        
+          z
+          
+            n
+          
+        
+        =
+        
+          
+            
+              j
+              !
+              ⋅
+              
+                z
+                
+                  j
+                
+              
+            
+            
+              (
+              1
+              −
+              z
+              
+                )
+                
+                  j
+                  +
+                  1
+                
+              
+            
+          
+        
+        ,
+      
+    
+    {\displaystyle \sum _{n=0}^{\infty }{\frac {n!}{(n-j)!}}\,z^{n}={\frac {j!\cdot z^{j}}{(1-z)^{j+1}}},}
+  
+
+so that we can form the analogous generating functions over the integral mth powers generalizing the result in the square case above. In particular, since we can write
+
+  
+    
+      
+        
+          
+            
+              z
+              
+                k
+              
+            
+            
+              (
+              1
+              −
+              z
+              
+                )
+                
+                  k
+                  +
+                  1
+                
+              
+            
+          
+        
+        =
+        
+          ∑
+          
+            i
+            =
+            0
+          
+          
+            k
+          
+        
+        
+          
+            
+              (
+            
+            
+              k
+              i
+            
+            
+              )
+            
+          
+        
+        
+          
+            
+              (
+              −
+              1
+              
+                )
+                
+                  k
+                  −
+                  i
+                
+              
+            
+            
+              (
+              1
+              −
+              z
+              
+                )
+                
+                  i
+                  +
+                  1
+                
+              
+            
+          
+        
+        ,
+      
+    
+    {\displaystyle {\frac {z^{k}}{(1-z)^{k+1}}}=\sum _{i=0}^{k}{\binom {k}{i}}{\frac {(-1)^{k-i}}{(1-z)^{i+1}}},}
+  
+
+we can apply a well-known finite sum identity involving the Stirling numbers to obtain that
+
+  
+    
+      
+        
+          ∑
+          
+            n
+            =
+            0
+          
+          
+            ∞
+          
+        
+        
+          n
+          
+            m
+          
+        
+        
+          z
+          
+            n
+          
+        
+        =
+        
+          ∑
+          
+            j
+            =
+            0
+          
+          
+            m
+          
+        
+        
+          
+            {
+            
+              
+                
+                  m
+                  +
+                  1
+                
+              
+              
+                
+                  j
+                  +
+                  1
+                
+              
+            
+            }
+          
+        
+        
+          
+            
+              (
+              −
+              1
+              
+                )
+                
+                  m
+                  −
+                  j
+                
+              
+              j
+              !
+            
+            
+              (
+              1
+              −
+              z
+              
+                )
+                
+                  j
+                  +
+                  1
+                
+              
+            
+          
+        
+        .
+      
+    
+    {\displaystyle \sum _{n=0}^{\infty }n^{m}z^{n}=\sum _{j=0}^{m}{\begin{Bmatrix}m+1\\j+1\end{Bmatrix}}{\frac {(-1)^{m-j}j!}{(1-z)^{j+1}}}.}
+  
+
+
+=== Rational functions ===
+
+The ordinary generating function of a sequence can be expressed as a rational function (the ratio of two finite-degree polynomials) if and only if the sequence is a linear recursive sequence with constant coefficients; this generalizes the examples above. Conversely, every sequence generated by a fraction of polynomials satisfies a linear recurrence with constant coefficients; these coefficients are identical to the coefficients of the fraction denominator polynomial (so they can be directly read off). This observation shows it is easy to solve for generating functions of sequences defined by a linear finite difference equation with constant coefficients, and then hence, for explicit closed-form formulas for the coefficients of these generating functions. The prototypical example here is to derive Binet's formula for the Fibonacci numbers via generating function techniques.
+We also notice that the class of rational generating functions precisely corresponds to the generating functions that enumerate quasi-polynomial sequences of the form 
+
+  
+    
+      
+        
+          f
+          
+            n
+          
+        
+        =
+        
+          p
+          
+            1
+          
+        
+        (
+        n
+        )
+        
+          ρ
+          
+            1
+          
+          
+            n
+          
+        
+        +
+        ⋯
+        +
+        
+          p
+          
+            ℓ
+          
+        
+        (
+        n
+        )
+        
+          ρ
+          
+            ℓ
+          
+          
+            n
+          
+        
+        ,
+      
+    
+    {\displaystyle f_{n}=p_{1}(n)\rho _{1}^{n}+\cdots +p_{\ell }(n)\rho _{\ell }^{n},}
+  
+
+where the reciprocal roots, 
+  
+    
+      
+        
+          ρ
+          
+            i
+          
+        
+        ∈
+        
+          C
+        
+      
+    
+    {\displaystyle \rho _{i}\in \mathbb {C} }
+  
+, are fixed scalars and where pi(n) is a polynomial in n for all 1 ≤ i ≤ ℓ.
+In general, Hadamard products of rational functions produce rational generating functions. Similarly, if
+
+  
+    
+      
+        F
+        (
+        s
+        ,
+        t
+        )
+        :=
+        
+          ∑
+          
+            m
+            ,
+            n
+            ≥
+            0
+          
+        
+        f
+        (
+        m
+        ,
+        n
+        )
+        
+          w
+          
+            m
+          
+        
+        
+          z
+          
+            n
+          
+        
+      
+    
+    {\displaystyle F(s,t):=\sum _{m,n\geq 0}f(m,n)w^{m}z^{n}}
+  
+
+is a bivariate rational generating function, then its corresponding diagonal generating function,
+
+  
+    
+      
+        diag
+        ⁡
+        (
+        F
+        )
+        :=
+        
+          ∑
+          
+            n
+            =
+            0
+          
+          
+            ∞
+          
+        
+        f
+        (
+        n
+        ,
+        n
+        )
+        
+          z
+          
+            n
+          
+        
+        ,
+      
+    
+    {\displaystyle \operatorname {diag} (F):=\sum _{n=0}^{\infty }f(n,n)z^{n},}
+  
+
+is algebraic. For example, if we let
+
+  
+    
+      
+        F
+        (
+        s
+        ,
+        t
+        )
+        :=
+        
+          ∑
+          
+            i
+            ,
+            j
+            ≥
+            0
+          
+        
+        
+          
+            
+              (
+            
+            
+              
+                i
+                +
+                j
+              
+              i
+            
+            
+              )
+            
+          
+        
+        
+          s
+          
+            i
+          
+        
+        
+          t
+          
+            j
+          
+        
+        =
+        
+          
+            1
+            
+              1
+              −
+              s
+              −
+              t
+            
+          
+        
+        ,
+      
+    
+    {\displaystyle F(s,t):=\sum _{i,j\geq 0}{\binom {i+j}{i}}s^{i}t^{j}={\frac {1}{1-s-t}},}
+  
+
+then this generating function's diagonal coefficient generating function is given by the well-known OGF formula
+
+  
+    
+      
+        diag
+        ⁡
+        (
+        F
+        )
+        =
+        
+          ∑
+          
+            n
+            =
+            0
+          
+          
+            ∞
+          
+        
+        
+          
+            
+              (
+            
+            
+              
+                2
+                n
+              
+              n
+            
+            
+              )
+            
+          
+        
+        
+          z
+          
+            n
+          
+        
+        =
+        
+          
+            1
+            
+              1
+              −
+              4
+              z
+            
+          
+        
+        .
+      
+    
+    {\displaystyle \operatorname {diag} (F)=\sum _{n=0}^{\infty }{\binom {2n}{n}}z^{n}={\frac {1}{\sqrt {1-4z}}}.}
+  
+
+This result is computed in many ways, including Cauchy's integral formula or contour integration, taking complex residues, or by direct manipulations of formal power series in two variables.
+
+
+=== Operations on generating functions ===
+
+
+==== Multiplication yields convolution ====
+
+Multiplication of ordinary generating functions yields a discrete convolution (the Cauchy product) of the sequences. For example, the sequence of cumulative sums (compare to the slightly more general Euler–Maclaurin formula)
+
+  
+    
+      
+        (
+        
+          a
+          
+            0
+          
+        
+        ,
+        
+          a
+          
+            0
+          
+        
+        +
+        
+          a
+          
+            1
+          
+        
+        ,
+        
+          a
+          
+            0
+          
+        
+        +
+        
+          a
+          
+            1
+          
+        
+        +
+        
+          a
+          
+            2
+          
+        
+        ,
+        …
+        )
+      
+    
+    {\displaystyle (a_{0},a_{0}+a_{1},a_{0}+a_{1}+a_{2},\ldots )}
+  
+
+of a sequence with ordinary generating function G(an; x) has the generating function
+
+  
+    
+      
+        G
+        (
+        
+          a
+          
+            n
+          
+        
+        ;
+        x
+        )
+        ⋅
+        
+          
+            1
+            
+              1
+              −
+              x
+            
+          
+        
+      
+    
+    {\displaystyle G(a_{n};x)\cdot {\frac {1}{1-x}}}
+  
+
+because ⁠1/1 − x⁠ is the ordinary generating function for the sequence (1, 1, ...). See also the section on convolutions in the applications section of this article below for further examples of problem solving with convolutions of generating functions and interpretations.
+
+
+==== Shifting sequence indices ====
+For integers m ≥ 1, we have the following two analogous identities for the modified generating functions enumerating the shifted sequence variants of ⟨ gn − m ⟩ and ⟨ gn + m ⟩, respectively:
+
+  
+    
+      
+        
+          
+            
+              
+              
+                
+                  z
+                  
+                    m
+                  
+                
+                G
+                (
+                z
+                )
+                =
+                
+                  ∑
+                  
+                    n
+                    =
+                    m
+                  
+                  
+                    ∞
+                  
+                
+                
+                  g
+                  
+                    n
+                    −
+                    m
+                  
+                
+                
+                  z
+                  
+                    n
+                  
+                
+              
+            
+            
+              
+              
+                
+                  
+                    
+                      G
+                      (
+                      z
+                      )
+                      −
+                      
+                        g
+                        
+                          0
+                        
+                      
+                      −
+                      
+                        g
+                        
+                          1
+                        
+                      
+                      z
+                      −
+                      ⋯
+                      −
+                      
+                        g
+                        
+                          m
+                          −
+                          1
+                        
+                      
+                      
+                        z
+                        
+                          m
+                          −
+                          1
+                        
+                      
+                    
+                    
+                      z
+                      
+                        m
+                      
+                    
+                  
+                
+                =
+                
+                  ∑
+                  
+                    n
+                    =
+                    0
+                  
+                  
+                    ∞
+                  
+                
+                
+                  g
+                  
+                    n
+                    +
+                    m
+                  
+                
+                
+                  z
+                  
+                    n
+                  
+                
+                .
+              
+            
+          
+        
+      
+    
+    {\displaystyle {\begin{aligned}&z^{m}G(z)=\sum _{n=m}^{\infty }g_{n-m}z^{n}\\[4px]&{\frac {G(z)-g_{0}-g_{1}z-\cdots -g_{m-1}z^{m-1}}{z^{m}}}=\sum _{n=0}^{\infty }g_{n+m}z^{n}.\end{aligned}}}
+  
+
+
+==== Differentiation and integration of generating functions ====
+We have the following respective power series expansions for the first derivative of a generating function and its integral:
+
+  
+    
+      
+        
+          
+            
+              
+                
+                  G
+                  ′
+                
+                (
+                z
+                )
+              
+              
+                
+                =
+                
+                  ∑
+                  
+                    n
+                    =
+                    0
+                  
+                  
+                    ∞
+                  
+                
+                (
+                n
+                +
+                1
+                )
+                
+                  g
+                  
+                    n
+                    +
+                    1
+                  
+                
+                
+                  z
+                  
+                    n
+                  
+                
+              
+            
+            
+              
+                z
+                ⋅
+                
+                  G
+                  ′
+                
+                (
+                z
+                )
+              
+              
+                
+                =
+                
+                  ∑
+                  
+                    n
+                    =
+                    0
+                  
+                  
+                    ∞
+                  
+                
+                n
+                
+                  g
+                  
+                    n
+                  
+                
+                
+                  z
+                  
+                    n
+                  
+                
+              
+            
+            
+              
+                
+                  ∫
+                  
+                    0
+                  
+                  
+                    z
+                  
+                
+                G
+                (
+                t
+                )
+                
+                d
+                t
+              
+              
+                
+                =
+                
+                  ∑
+                  
+                    n
+                    =
+                    1
+                  
+                  
+                    ∞
+                  
+                
+                
+                  
+                    
+                      g
+                      
+                        n
+                        −
+                        1
+                      
+                    
+                    n
+                  
+                
+                
+                  z
+                  
+                    n
+                  
+                
+                .
+              
+            
+          
+        
+      
+    
+    {\displaystyle {\begin{aligned}G'(z)&=\sum _{n=0}^{\infty }(n+1)g_{n+1}z^{n}\\[4px]z\cdot G'(z)&=\sum _{n=0}^{\infty }ng_{n}z^{n}\\[4px]\int _{0}^{z}G(t)\,dt&=\sum _{n=1}^{\infty }{\frac {g_{n-1}}{n}}z^{n}.\end{aligned}}}
+  
+
+The differentiation–multiplication operation of the second identity can be repeated k times to multiply the sequence by nk, but that requires alternating between differentiation and multiplication. If instead doing k differentiations in sequence, the effect is to multiply by the kth falling factorial:
+
+  
+    
+      
+        
+          z
+          
+            k
+          
+        
+        
+          G
+          
+            (
+            k
+            )
+          
+        
+        (
+        z
+        )
+        =
+        
+          ∑
+          
+            n
+            =
+            0
+          
+          
+            ∞
+          
+        
+        
+          n
+          
+            
+              k
+              _
+            
+          
+        
+        
+          g
+          
+            n
+          
+        
+        
+          z
+          
+            n
+          
+        
+        =
+        
+          ∑
+          
+            n
+            =
+            0
+          
+          
+            ∞
+          
+        
+        n
+        (
+        n
+        −
+        1
+        )
+        ⋯
+        (
+        n
+        −
+        k
+        +
+        1
+        )
+        
+          g
+          
+            n
+          
+        
+        
+          z
+          
+            n
+          
+        
+        
+        
+          for all 
+        
+        k
+        ∈
+        
+          N
+        
+        .
+      
+    
+    {\displaystyle z^{k}G^{(k)}(z)=\sum _{n=0}^{\infty }n^{\underline {k}}g_{n}z^{n}=\sum _{n=0}^{\infty }n(n-1)\dotsb (n-k+1)g_{n}z^{n}\quad {\text{for all }}k\in \mathbb {N} .}
+  
+
+Using the Stirling numbers of the second kind, that can be turned into another formula for multiplying by 
+  
+    
+      
+        
+          n
+          
+            k
+          
+        
+      
+    
+    {\displaystyle n^{k}}
+  
+ as follows (see the main article on generating function transformations):
+
+  
+    
+      
+        
+          ∑
+          
+            j
+            =
+            0
+          
+          
+            k
+          
+        
+        
+          
+            {
+            
+              
+                
+                  k
+                
+              
+              
+                
+                  j
+                
+              
+            
+            }
+          
+        
+        
+          z
+          
+            j
+          
+        
+        
+          F
+          
+            (
+            j
+            )
+          
+        
+        (
+        z
+        )
+        =
+        
+          ∑
+          
+            n
+            =
+            0
+          
+          
+            ∞
+          
+        
+        
+          n
+          
+            k
+          
+        
+        
+          f
+          
+         

@@ -1,0 +1,2385 @@
+The Pólya enumeration theorem, also known as the Redfield–Pólya theorem and Pólya counting, is a theorem in combinatorics that both follows from and ultimately generalizes Burnside's lemma on the number of orbits of a group action on a set. The theorem was first published by J. Howard Redfield in 1927. In 1937 it was independently rediscovered by George Pólya, who then greatly popularized the result by applying it to many counting problems, in particular to the enumeration of chemical compounds.
+The Pólya enumeration theorem has been incorporated into symbolic combinatorics and the theory of combinatorial species.
+
+
+== Simplified, unweighted version ==
+Let X be a finite set and let G be a group of permutations of X (or a finite symmetry group that acts on X). The set X may represent a finite set of beads, and G may be a chosen group of permutations of the beads. For example, if X is a necklace of n beads in a circle, then rotational symmetry is relevant so G is the cyclic group Cn, while if X is a bracelet of n beads in a circle, rotations and reflections are relevant so G is the dihedral group Dn of order 2n. Suppose further that Y is a finite set of colors — the colors of the beads — so that YX is the set of colored arrangements of beads (more formally: YX is the set of functions 
+  
+    
+      
+        X
+        →
+        Y
+      
+    
+    {\displaystyle X\to Y}
+  
+.) Then the group G acts on YX. The Pólya enumeration theorem counts the number of orbits under G of colored arrangements of beads by the following formula:
+
+  
+    
+      
+        
+          |
+          
+            
+              Y
+              
+                X
+              
+            
+            
+              /
+            
+            G
+          
+          |
+        
+        =
+        
+          
+            1
+            
+              
+                |
+              
+              G
+              
+                |
+              
+            
+          
+        
+        
+          ∑
+          
+            g
+            ∈
+            G
+          
+        
+        
+          m
+          
+            c
+            (
+            g
+            )
+          
+        
+      
+    
+    {\displaystyle \left|Y^{X}/G\right|={\frac {1}{|G|}}\sum _{g\in G}m^{c(g)}}
+  
+
+where 
+  
+    
+      
+        m
+        =
+        
+          |
+        
+        Y
+        
+          |
+        
+      
+    
+    {\displaystyle m=|Y|}
+  
+ is the number of colors and c(g) is the number of cycles of the group element g when considered as a permutation of X.
+
+
+== Full, weighted version ==
+In the more general and more important version of the theorem, the colors are also weighted in one or more ways, and there could be an infinite number of colors provided that the set of colors has a generating function with finite coefficients. In the univariate case, suppose that
+
+  
+    
+      
+        f
+        (
+        t
+        )
+        =
+        
+          f
+          
+            0
+          
+        
+        +
+        
+          f
+          
+            1
+          
+        
+        t
+        +
+        
+          f
+          
+            2
+          
+        
+        
+          t
+          
+            2
+          
+        
+        +
+        ⋯
+      
+    
+    {\displaystyle f(t)=f_{0}+f_{1}t+f_{2}t^{2}+\cdots }
+  
+
+is the generating function of the set of colors, so that there are fw colors of weight w for each integer w ≥ 0. In the multivariate case, the weight of each color is a vector of integers and there is a generating function f(t1, t2, ...) that tabulates the number of colors with each given vector of weights.
+The enumeration theorem employs another multivariate generating function called the cycle index:
+
+  
+    
+      
+        
+          Z
+          
+            G
+          
+        
+        (
+        
+          t
+          
+            1
+          
+        
+        ,
+        
+          t
+          
+            2
+          
+        
+        ,
+        …
+        ,
+        
+          t
+          
+            n
+          
+        
+        )
+        =
+        
+          
+            1
+            
+              
+                |
+              
+              G
+              
+                |
+              
+            
+          
+        
+        
+          ∑
+          
+            g
+            ∈
+            G
+          
+        
+        
+          t
+          
+            1
+          
+          
+            
+              c
+              
+                1
+              
+            
+            (
+            g
+            )
+          
+        
+        
+          t
+          
+            2
+          
+          
+            
+              c
+              
+                2
+              
+            
+            (
+            g
+            )
+          
+        
+        ⋯
+        
+          t
+          
+            n
+          
+          
+            
+              c
+              
+                n
+              
+            
+            (
+            g
+            )
+          
+        
+      
+    
+    {\displaystyle Z_{G}(t_{1},t_{2},\ldots ,t_{n})={\frac {1}{|G|}}\sum _{g\in G}t_{1}^{c_{1}(g)}t_{2}^{c_{2}(g)}\cdots t_{n}^{c_{n}(g)}}
+  
+
+where n is the number of elements of X and ck(g) is the number of k-cycles of the group element g as a permutation of X. 
+A colored arrangement is an orbit of the action of G on the set YX (where Y is the set of colors and YX denotes the set of all functions φ: X→Y). The weight of such an arrangement is defined as the sum of the weights of φ(x) over all x in X. The theorem states that the generating function F of the number of colored arrangements by weight is given by:
+
+  
+    
+      
+        F
+        (
+        t
+        )
+        =
+        
+          Z
+          
+            G
+          
+        
+        (
+        f
+        (
+        t
+        )
+        ,
+        f
+        (
+        
+          t
+          
+            2
+          
+        
+        )
+        ,
+        f
+        (
+        
+          t
+          
+            3
+          
+        
+        )
+        ,
+        …
+        ,
+        f
+        (
+        
+          t
+          
+            n
+          
+        
+        )
+        )
+      
+    
+    {\displaystyle F(t)=Z_{G}(f(t),f(t^{2}),f(t^{3}),\ldots ,f(t^{n}))}
+  
+
+or in the multivariate case:
+
+  
+    
+      
+        F
+        (
+        
+          t
+          
+            1
+          
+        
+        ,
+        
+          t
+          
+            2
+          
+        
+        ,
+        …
+        )
+        =
+        
+          Z
+          
+            G
+          
+        
+        (
+        f
+        (
+        
+          t
+          
+            1
+          
+        
+        ,
+        
+          t
+          
+            2
+          
+        
+        ,
+        …
+        )
+        ,
+        f
+        (
+        
+          t
+          
+            1
+          
+          
+            2
+          
+        
+        ,
+        
+          t
+          
+            2
+          
+          
+            2
+          
+        
+        ,
+        …
+        )
+        ,
+        f
+        (
+        
+          t
+          
+            1
+          
+          
+            3
+          
+        
+        ,
+        
+          t
+          
+            2
+          
+          
+            3
+          
+        
+        ,
+        …
+        )
+        ,
+        …
+        ,
+        f
+        (
+        
+          t
+          
+            1
+          
+          
+            n
+          
+        
+        ,
+        
+          t
+          
+            2
+          
+          
+            n
+          
+        
+        ,
+        …
+        )
+        )
+        .
+      
+    
+    {\displaystyle F(t_{1},t_{2},\ldots )=Z_{G}(f(t_{1},t_{2},\ldots ),f(t_{1}^{2},t_{2}^{2},\ldots ),f(t_{1}^{3},t_{2}^{3},\ldots ),\ldots ,f(t_{1}^{n},t_{2}^{n},\ldots )).}
+  
+
+To reduce to the simplified version given earlier, if there are m colors and all have weight 0, then f(t) = m and
+
+  
+    
+      
+        
+          |
+          
+            
+              Y
+              
+                X
+              
+            
+            
+              /
+            
+            G
+          
+          |
+        
+        =
+        F
+        (
+        0
+        )
+        =
+        
+          Z
+          
+            G
+          
+        
+        (
+        m
+        ,
+        m
+        ,
+        …
+        ,
+        m
+        )
+        =
+        
+          
+            1
+            
+              
+                |
+              
+              G
+              
+                |
+              
+            
+          
+        
+        
+          ∑
+          
+            g
+            ∈
+            G
+          
+        
+        
+          m
+          
+            c
+            (
+            g
+            )
+          
+        
+        .
+      
+    
+    {\displaystyle \left|Y^{X}/G\right|=F(0)=Z_{G}(m,m,\ldots ,m)={\frac {1}{|G|}}\sum _{g\in G}m^{c(g)}.}
+  
+
+In the celebrated application of counting trees (see below) and acyclic molecules, an arrangement of "colored beads" is actually an arrangement of arrangements, such as branches of a rooted tree. Thus the generating function f for the colors is derived from the generating function F for arrangements, and the Pólya enumeration theorem becomes a recursive formula.
+
+
+== Examples ==
+
+
+=== Necklaces and bracelets ===
+
+
+=== Colored cubes ===
+How many ways are there to color the sides of a three-dimensional cube with m colors, up to rotation of the cube? The rotation group C of the cube acts on the six sides of the cube, which are equivalent to beads. Its cycle index is
+
+  
+    
+      
+        
+          Z
+          
+            C
+          
+        
+        (
+        
+          t
+          
+            1
+          
+        
+        ,
+        
+          t
+          
+            2
+          
+        
+        ,
+        
+          t
+          
+            3
+          
+        
+        ,
+        
+          t
+          
+            4
+          
+        
+        )
+        =
+        
+          
+            1
+            24
+          
+        
+        
+          (
+          
+            
+              t
+              
+                1
+              
+              
+                6
+              
+            
+            +
+            6
+            
+              t
+              
+                1
+              
+              
+                2
+              
+            
+            
+              t
+              
+                4
+              
+            
+            +
+            3
+            
+              t
+              
+                1
+              
+              
+                2
+              
+            
+            
+              t
+              
+                2
+              
+              
+                2
+              
+            
+            +
+            8
+            
+              t
+              
+                3
+              
+              
+                2
+              
+            
+            +
+            6
+            
+              t
+              
+                2
+              
+              
+                3
+              
+            
+          
+          )
+        
+      
+    
+    {\displaystyle Z_{C}(t_{1},t_{2},t_{3},t_{4})={\frac {1}{24}}\left(t_{1}^{6}+6t_{1}^{2}t_{4}+3t_{1}^{2}t_{2}^{2}+8t_{3}^{2}+6t_{2}^{3}\right)}
+  
+
+which is obtained by analyzing the action of each of the 24 elements of C on the 6 sides of the cube, see here for the details.
+We take all colors to have weight 0 and find that there are
+
+  
+    
+      
+        F
+        (
+        0
+        )
+        =
+        
+          Z
+          
+            C
+          
+        
+        (
+        m
+        ,
+        m
+        ,
+        m
+        ,
+        m
+        )
+        =
+        
+          
+            1
+            24
+          
+        
+        
+          (
+          
+            
+              m
+              
+                6
+              
+            
+            +
+            3
+            
+              m
+              
+                4
+              
+            
+            +
+            12
+            
+              m
+              
+                3
+              
+            
+            +
+            8
+            
+              m
+              
+                2
+              
+            
+          
+          )
+        
+      
+    
+    {\displaystyle F(0)=Z_{C}(m,m,m,m)={\frac {1}{24}}\left(m^{6}+3m^{4}+12m^{3}+8m^{2}\right)}
+  
+
+different colorings.
+
+
+=== Graphs on three and four vertices ===
+A graph on m vertices can be interpreted as an arrangement of colored beads. The set X of "beads" is the set of 
+  
+    
+      
+        
+          
+            
+              (
+            
+            
+              m
+              2
+            
+            
+              )
+            
+          
+        
+      
+    
+    {\displaystyle {\binom {m}{2}}}
+  
+ possible edges, while the set of colors Y = {black, white} corresponds to edges that are present (black) or absent (white). The Pólya enumeration theorem can be used to calculate the number of graphs up to isomorphism with a fixed number of vertices, or the generating function of these graphs according to the number of edges they have. For the latter purpose, we can say that a black or present edge has weight 1, while an absent or white edge has weight 0. Thus 
+  
+    
+      
+        f
+        (
+        t
+        )
+        =
+        1
+        +
+        t
+      
+    
+    {\displaystyle f(t)=1+t}
+  
+ is the generating function for the set of colors. The relevant symmetry group is 
+  
+    
+      
+        G
+        =
+        
+          S
+          
+            m
+          
+        
+        ,
+      
+    
+    {\displaystyle G=S_{m},}
+  
+ the symmetric group on m letters. This group acts on the set X of possible edges: a permutation φ turns the edge {a, b} into the edge {φ(a), φ(b)}. With these definitions, an isomorphism class of graphs with m vertices is the same as an orbit of the action of G on the set YX of colored arrangements; the number of edges of the graph equals the weight of the arrangement.
+
+The eight graphs on three vertices (before identifying isomorphic graphs) are shown at the right. There are four isomorphism classes of graphs, also shown at the right.
+The cycle index of the group S3 acting on the set of three edges is
+
+  
+    
+      
+        
+          Z
+          
+            G
+          
+        
+        (
+        
+          t
+          
+            1
+          
+        
+        ,
+        
+          t
+          
+            2
+          
+        
+        ,
+        
+          t
+          
+            3
+          
+        
+        )
+        =
+        
+          
+            1
+            6
+          
+        
+        
+          (
+          
+            
+              t
+              
+                1
+              
+              
+                3
+              
+            
+            +
+            3
+            
+              t
+              
+                1
+              
+            
+            
+              t
+              
+                2
+              
+            
+            +
+            2
+            
+              t
+              
+                3
+              
+            
+          
+          )
+        
+      
+    
+    {\displaystyle Z_{G}(t_{1},t_{2},t_{3})={\frac {1}{6}}\left(t_{1}^{3}+3t_{1}t_{2}+2t_{3}\right)}
+  
+
+(obtained by inspecting the cycle structure of the action of the group elements; see here). Thus, according to the enumeration theorem, the generating function of graphs on 3 vertices up to isomorphism is
+
+  
+    
+      
+        F
+        (
+        t
+        )
+        =
+        
+          Z
+          
+            G
+          
+        
+        
+          (
+          
+            t
+            +
+            1
+            ,
+            
+              t
+              
+                2
+              
+            
+            +
+            1
+            ,
+            
+              t
+              
+                3
+              
+            
+            +
+            1
+          
+          )
+        
+        =
+        
+          
+            1
+            6
+          
+        
+        
+          (
+          
+            (
+            t
+            +
+            1
+            
+              )
+              
+                3
+              
+            
+            +
+            3
+            (
+            t
+            +
+            1
+            )
+            (
+            
+              t
+              
+                2
+              
+            
+            +
+            1
+            )
+            +
+            2
+            (
+            
+              t
+              
+                3
+              
+            
+            +
+            1
+            )
+          
+          )
+        
+        ,
+      
+    
+    {\displaystyle F(t)=Z_{G}\left(t+1,t^{2}+1,t^{3}+1\right)={\frac {1}{6}}\left((t+1)^{3}+3(t+1)(t^{2}+1)+2(t^{3}+1)\right),}
+  
+
+which simplifies to
+
+  
+    
+      
+        F
+        (
+        t
+        )
+        =
+        
+          t
+          
+            3
+          
+        
+        +
+        
+          t
+          
+            2
+          
+        
+        +
+        t
+        +
+        1.
+      
+    
+    {\displaystyle F(t)=t^{3}+t^{2}+t+1.}
+  
+
+Thus there is one graph each with 0 to 3 edges.
+
+The cycle index of the group S4 acting on the set of 6 edges is
+
+  
+    
+      
+        
+          Z
+          
+            G
+          
+        
+        (
+        
+          t
+          
+            1
+          
+        
+        ,
+        
+          t
+          
+            2
+          
+        
+        ,
+        
+          t
+          
+            3
+          
+        
+        ,
+        
+          t
+          
+            4
+          
+        
+        )
+        =
+        
+          
+            1
+            24
+          
+        
+        
+          (
+          
+            
+              t
+              
+                1
+              
+              
+                6
+              
+            
+            +
+            9
+            
+              t
+              
+                1
+              
+              
+                2
+              
+            
+            
+              t
+              
+                2
+              
+              
+                2
+              
+            
+            +
+            8
+            
+              t
+              
+                3
+              
+              
+                2
+              
+            
+            +
+            6
+            
+              t
+              
+                2
+              
+            
+            
+              t
+              
+                4
+              
+            
+          
+          )
+        
+      
+    
+    {\displaystyle Z_{G}(t_{1},t_{2},t_{3},t_{4})={\frac {1}{24}}\left(t_{1}^{6}+9t_{1}^{2}t_{2}^{2}+8t_{3}^{2}+6t_{2}t_{4}\right)}
+  
+
+(see here.) Hence
+
+  
+    
+      
+        F
+        (
+        t
+        )
+        =
+        
+          Z
+          
+            G
+          
+        
+        
+          (
+          
+            t
+            +
+            1
+            ,
+            
+              t
+              
+                2
+              
+            
+            +
+            1
+            ,
+            
+              t
+              
+                3
+              
+            
+            +
+            1
+            ,
+            
+              t
+              
+                4
+              
+            
+            +
+            1
+          
+          )
+        
+        =
+        
+          
+            
+              (
+              t
+              +
+              1
+              
+                )
+                
+                  6
+                
+              
+              +
+              9
+              (
+              t
+              +
+              1
+              
+                )
+                
+                  2
+                
+              
+              (
+              
+                t
+                
+                  2
+                
+              
+              +
+              1
+              
+                )
+                
+                  2
+                
+              
+              +
+              8
+              (
+              
+                t
+                
+                  3
+                
+              
+              +
+              1
+              
+                )
+                
+                  2
+                
+              
+              +
+              6
+              (
+              
+                t
+                
+                  2
+                
+              
+              +
+              1
+              )
+              (
+              
+                t
+                
+                  4
+                
+              
+              +
+              1
+              )
+            
+            24
+          
+        
+      
+    
+    {\displaystyle F(t)=Z_{G}\left(t+1,t^{2}+1,t^{3}+1,t^{4}+1\right)={\frac {(t+1)^{6}+9(t+1)^{2}(t^{2}+1)^{2}+8(t^{3}+1)^{2}+6(t^{2}+1)(t^{4}+1)}{24}}}
+  
+
+which simplifies to
+
+  
+    
+      
+        F
+        (
+        t
+        )
+        =
+        
+          t
+          
+            6
+          
+        
+        +
+        
+          t
+          
+            5
+          
+        
+        +
+        2
+        
+          t
+          
+            4
+          
+        
+        +
+        3
+        
+          t
+          
+            3
+          
+        
+        +
+        2
+        
+          t
+          
+            2
+          
+        
+        +
+        t
+        +
+        1.
+      
+    
+    {\displaystyle F(t)=t^{6}+t^{5}+2t^{4}+3t^{3}+2t^{2}+t+1.}
+  
+
+These graphs are shown at the right.
+
+
+=== Rooted ternary trees ===
+The set T3 of rooted ternary trees consists of rooted trees where every node (or non-leaf vertex) has exactly three children (leaves or subtrees). Small ternary trees are shown at right. Note that rooted ternary trees with n nodes are equivalent to rooted trees with n vertices of degree at most 3 (by ignoring the leaves). In general, two rooted trees are isomorphic when one can be obtained from the other by permuting the children of its nodes. In other words, the group that acts on the children of a node is the symmetric group S3. We define the weight of such a ternary tree to be the number of nodes (or non-leaf vertices).
+
+One can view a rooted, ternary tree as a recursive object which is either a leaf or a node with three children which are themselves rooted ternary trees. These children are equivalent to beads; the cycle index of the symmetric group S3 that acts on them is
+
+  
+    
+      
+        
+          Z
+          
+            
+              S
+              
+                3
+              
+            
+          
+        
+        (
+        
+          t
+          
+            1
+          
+        
+        ,
+        
+          t
+          
+            2
+          
+        
+        ,
+        
+          t
+          
+            3
+          
+        
+        )
+        =
+        
+          
+            
+              
+                t
+                
+                  1
+                
+                
+                  3
+                
+              
+              +
+              3
+              
+                t
+                
+                  1
+                
+              
+              
+                t
+                
+                  2
+                
+              
+              +
+              2
+              
+                t
+                
+                  3
+                
+              
+            
+            6
+          
+        
+        .
+      
+    
+    {\displaystyle Z_{S_{3}}(t_{1},t_{2},t_{3})={\frac {t_{1}^{3}+3t_{1}t_{2}+2t_{3}}{6}}.}
+  
+
+The Polya enumeration theorem translates the recursive structure of rooted ternary trees into a functional equation for the generating function F(t) of rooted ternary trees by number of nodes. This is achieved by "coloring" the three children with rooted ternary trees, weighted by node number, so that the color generating function is given by 
+  
+    
+      
+        f
+        (
+        t
+        )
+        =
+        F
+        (
+        t
+        )
+      
+    
+    {\displaystyle f(t)=F(t)}
+  
+ which by the enumeration theorem gives
+
+  
+    
+      
+        
+          
+            
+              F
+              (
+              t
+              
+                )
+                
+                  3
+                
+              
+              +
+              3
+              F
+              (
+              t
+              )
+              F
+              (
+              
+                t
+                
+                  2
+                
+              
+              )
+              +
+              2
+              F
+              (
+              
+                t
+                
+                  3
+                
+              
+              )
+            
+            6
+          
+        
+      
+    
+    {\displaystyle {\frac {F(t)^{3}+3F(t)F(t^{2})+2F(t^{3})}{6}}}
+  
+
+as the generating function for rooted ternary trees, weighted by one less than the node number (since the sum of the children weights does not take the root into account), so that
+
+  
+    
+      
+        F
+        (
+        t
+        )
+        =
+        1
+        +
+        t
+        ⋅
+        
+          
+            
+              F
+              (
+              t
+              
+                )
+                
+                  3
+                
+              
+              +
+              3
+              F
+              (
+              t
+              )
+              F
+              (
+              
+                t
+                
+                  2
+                
+              
+              )
+              +
+              2
+              F
+              (
+              
+                t
+                
+                  3
+                
+              
+              )
+            
+            6
+          
+        
+        .
+      
+    
+    {\displaystyle F(t)=1+t\cdot {\frac {F(t)^{3}+3F(t)F(t^{2})+2F(t^{3})}{6}}.}
+  
+
+This is equivalent to the following recurrence formula for the number tn of rooted ternary trees with n nodes:
+
+  
+    
+      
+        
+          
+            
+              
+                
+                  t
+                  
+                    0
+                  
+                
+              
+              
+                
+                =
+                1
+              
+            
+            
+              
+                
+                  t
+                  
+                    n
+                    +
+                    1
+                  
+                
+              
+              
+                
+                =
+                
+                  
+                    1
+                    6
+                  
+                
+                
+                  (
+                  
+                    
+                      ∑
+                      
+                        a
+                        +
+                        b
+                        +
+                        c
+                        =
+                        n
+                      
+                    
+                    
+                      t
+                      
+                        a
+                      
+                    
+                    
+                      t
+                      
+                        b
+                      
+                    
+                    
+                      t
+                      
+                        c
+                      
+                    
+                    +
+                    3
+                    
+                      ∑
+                      
+                        a
+                        +
+                        2
+                        b
+                        =
+                        n
+                      
+                    
+                    
+                      t
+                      
+                        a
+                      
+                    
+                    
+                      t
+                      
+                        b
+                      
+                    
+                    +
+                    2
+                    
+                      ∑
+                      
+                        3
+                        a
+                        =
+                        n
+                      
+                    
+                    
+                      t
+                      
+                        a
+                      
+                    
+                  
+                  )
+                
+              
+            
+          
+        
+      
+    
+    {\displaystyle {\begin{aligned}t_{0}&=1\\t_{n+1}&={\frac {1}{6}}\left(\sum _{a+b+c=n}t_{a}t_{b}t_{c}+3\sum _{a+2b=n}t_{a}t_{b}+2\sum _{3a=n}t_{a}\right)\end{aligned}}}
+  
+
+where a, b and c are nonnegative integers.
+The first few values of 
+  
+    
+      
+        
+          t
+          
+            n
+          
+        
+      
+    
+    {\displaystyle t_{n}}
+  
+ are
+
+1, 1, 1, 2, 4, 8, 17, 39, 89, 211, 507, 1238, 3057, 7639, 19241 (sequence A000598 in the OEIS).
+
+
+== Proof of theorem ==
+The simplified form of the Pólya enumeration theorem follows from Burnside's lemma, which says that the number of orbits of colorings is the average of the number of elements of 
+  
+    
+      
+        
+          Y
+          
+            X
+          
+        
+      
+    
+    {\displaystyle Y^{X}}
+  
+ fixed by the permutation g of G over all permutations g. The weighted version of the theorem has essentially the same proof, but with a refined form of Burnside's lemma for weighted enumeration. It is equivalent to apply Burnside's lemma separately to orbits of different weight.
+For clearer notation, let 
+  
+    
+      
+        
+          x
+          
+            1
+          
+        
+        ,
+        
+          x
+          
+            2
+          
+        
+        ,
+        …
+      
+    
+    {\displaystyle x_{1},x_{2},\ldots }
+  
+ be the variables of the generating function f of 
+  
+    
+      
+        Y
+      
+    
+    {\displaystyle Y}
+  
+. Given a vector of weights 
+  
+    
+      
+        ω
+      
+    
+    {\displaystyle \omega }
+  
+, let 
+  
+    
+      
+        
+          x
+          
+            ω
+          
+        
+      
+    
+    {\displaystyle x^{\omega }}
+  
+ denote the corresponding monomial term of f. Applying Burnside's lemma to orbits of weight 
+  
+    
+      
+        ω
+      
+    
+    {\displaystyle \omega }
+  
+, the number of orbits of this weight is
+
+  
+    
+      
+        
+          
+            1
+            
+              
+                |
+              
+              G
+              
+                |
+              
+            
+          
+        
+        
+          ∑
+          
+            g
+            ∈
+            G
+          
+        
+        
+          |
+          
+            (
+            
+              Y
+              
+                X
+              
+            
+            
+              )
+              
+                ω
+                ,
+                g
+              
+            
+          
+          |
+        
+      
+    
+    {\displaystyle {\frac {1}{|G|}}\sum _{g\in G}\left|(Y^{X})_{\omega ,g}\right|}
+  
+
+where 
+  
+    
+      
+        (
+        
+          Y
+          
+            X
+          
+        
+        
+          )
+          
+            ω
+            ,
+            g
+          
+        
+      
+    
+    {\displaystyle (Y^{X})_{\omega ,g}}
+  
+ is the set of colorings of weight 
+  
+    
+      
+        ω
+      
+    
+    {\displaystyle \omega }
+  
+ that are also fixed by g. If we then sum over all possible weights, we obtain
+
+  
+    
+      
+        F
+        (
+        
+          x
+          
+            1
+          
+        
+        ,
+        
+          x
+          
+            2
+          
+        
+        ,
+        …
+        )
+        =
+        
+          
+            1
+            
+              
+                |
+              
+              G
+              
+                |
+              
+            
+          
+        
+        
+          ∑
+          
+            g
+            ∈
+            G
+            ,
+            ω
+          
+        
+        
+          x
+          
+            ω
+          
+        
+        
+          |
+          
+            (
+            
+              Y
+              
+                X
+              
+            
+            
+              )
+              
+                ω
+                ,
+                g
+              
+            
+          
+          |
+        
+        .
+      
+    
+    {\displaystyle F(x_{1},x_{2},\ldots )={\frac {1}{|G|}}\sum _{g\in G,\omega }x^{\omega }\left|(Y^{X})_{\omega ,g}\right|.}
+  
+
+Meanwhile a group element g with cycle structure 
+  
+    
+      
+        
+          j
+          
+            1
+          
+        
+        (
+        g
+        )
+        ,
+        
+          j
+          
+            2
+          
+        
+        (
+        g
+        )
+        ,
+        …
+        ,
+        
+          j
+          
+            n
+          
+        
+        (
+        g
+        )
+      
+    
+    {\displaystyle j_{1}(g),j_{2}(g),\ldots ,j_{n}(g)}
+  
+ will contribute the term
+
+  
+    
+      
+        
+          t
+          
+            1
+          
+          
+            
+              j
+              
+                1
+              
+            
+            (
+            g
+            )
+          
+        
+        
+          t
+          
+            2
+          
+          
+            
+              j
+              
+                2
+              
+            
+            (
+            g
+            )
+          
+        
+        ⋯
+        
+          t
+          
+            n
+          
+          
+            
+              j
+              
+                n
+              
+            
+            (
+            g
+            )
+          
+        
+      
+    
+    {\displaystyle t_{1}^{j_{1}(g)}t_{2}^{j_{2}(g)}\cdots t_{n}^{j_{n}(g)}}
+  
+
+to the cycle index of G. The element g fixes an element 
+  
+    
+      
+        ϕ
+        ∈
+        
+          Y
+          
+            X
+          
+        
+      
+    
+    {\displaystyle \phi \in Y^{X}}
+  
+ if and only if the function φ is constant on every cycle q of g. For every such cycle q, the generating function by weight of |q| identical colors from the set enumerated by f is
+
+  
+    
+      
+        f
+        
+          (
+          
+            
+              x
+              
+                1
+              
+              
+                
+                  |
+                
+                q
+                
+                  |
+                
+              
+            
+            ,
+            
+              x
+              
+                2
+              
+              
+                
+                  |
+                
+                q
+                
+                  |
+                
+              
+            
+            ,
+            
+              x
+              
+                3
+              
+              
+                
+                  |
+                
+                q
+                
+                  |
+                
+              
+            
+            ,
+            …
+          
+          )
+        
+        .
+      
+    
+    {\displaystyle f\left(x_{1}^{|q|},x_{2}^{|q|},x_{3}^{|q|},\ldots \right).}
+  
+
+It follows that the generating function by weight of the points fixed by g is the product of the above term over all cycles of g, i.e.
+
+  
+    
+      
+        
+          
+            
+              
+                
+                  ∑
+                  
+                    ω
+                  
+                
+                
+                  x
+                  
+                    ω
+                  
+                
+                
+                  |
+                  
+                    (
+                    
+                      Y
+                      
+                        X
+                      
+                    
+                    
+                      )
+                      
+                        ω
+                        ,
+                        g
+                      
+                    
+                  
+                  |
+                
+              
+              
+                
+                =
+                
+                  ∏
+                  
+                    q
+                    
+                       cycle of 
+                    
+                    g
+                  
+                
+                f
+                
+                  (
+                  
+                    
+                      x
+                      
+                        1
+                      
+                      
+                        
+                          |
+                        
+                        q
+                        
+                          |
+                        
+                      
+                    
+                    ,
+                    
+                      x
+                      
+                        2
+                      
+                      
+                        
+                          |
+                        
+                        q
+                        
+                          |
+                        
+                      
+                    
+                    ,
+                    
+                      x
+                      
+                        3
+                      
+                      
+                        
+                          |
+                        
+                        q
+                        
+                          |
+                        
+                      
+                    
+                    ,
+                    …
+                  
+                  )
+                
+              
+            
+            
+              
+              
+                
+                =
+                f
+                (
+                
+                  x
+                  
+                    1
+                  
+                
+                ,
+                
+                  x
+                  
+                    2
+                  
+                
+                ,
+                …
+                
+                  )
+                  
+                    
+                      j
+                      
+                        1
+                      
+                    
+                    (
+                    g
+                    )
+                  
+                
+                f
+                
+                  
+                    (
+                    
+                      
+                        x
+                        
+                          1
+                        
+                        
+                          2
+                        
+                      
+                      ,
+                      
+                        x
+                        
+                          2
+                        
+                        
+                          2
+                        
+                      
+                      ,
+                      …
+                    
+                    )
+                  
+                  
+                    
+                      j
+                      
+                        2
+                      
+                    
+                    (
+                    g
+                    )
+                  
+                
+                ⋯
+                f
+                
+                  
+                    (
+                    
+                      
+                        x
+                        
+                          1
+                        
+                        
+                          n
+                        
+                      
+                      ,
+                      
+                        x
+                        
+                          2
+                        
+                        
+                          n
+                        
+                      
+                      ,
+                      …
+                    
+                    )
+                  
+                  
+                    
+                      j
+                      
+                        n
+                      
+                    
+                    (
+                    g
+                    )
+                  
+                
+              
+            
+          
+        
+      
+    
+    {\displaystyle {\begin{aligned}\sum _{\omega }x^{\omega }\left|(Y^{X})_{\omega ,g}\right|&=\prod _{q{\text{ cycle of }}g}f\left(x_{1}^{|q|},x_{2}^{|q|},x_{3}^{|q|},\ldots \right)\\&=f(x_{1},x_{2},\ldots )^{j_{1}(g)}f\left(x_{1}^{2},x_{2}^{2},\ldots \right)^{j_{2}(g)}\cdots f\left(x_{1}^{n},x_{2}^{n},\ldots \right)^{j_{n}(g)}\end{aligned}}}
+  
+
+Substituting this in the sum over all g yields the substituted cycle index as claimed.
+
+
+== See also ==
+Labelled enumeration theorem
+
+
+== References ==
+Redfield, J. Howard (1927). "The Theory of Group-Reduced Distributions". American Journal of Mathematics. 49 (3): 433–455. doi:10.2307/2370675. JSTOR 2370675. MR 1506633.
+Frank Harary; Ed Palmer (1967). "The Enumeration Methods of Redfield". American Journal of Mathematics. 89 (2): 373–384. doi:10.2307/2373127. JSTOR 2373127. MR 0214487.
+G. Pólya (1937). "Kombinatorische Anzahlbestimmungen für Gruppen, Graphen und chemische Verbindungen". Acta Mathematica. 68 (1): 145–254. doi:10.1007/BF02546665.
+G. Pólya; R. C. Read (1987). Combinatorial Enumeration of Groups, Graphs, and Chemical Compounds. New York: Springer-Verlag. ISBN 0-387-96413-4. MR 0884155.
+
+
+== External links ==
+Applying the Pólya-Burnside Enumeration Theorem by Hector Zenil and Oleksandr Pavlyk, The Wolfram Demonstrations Project.
+Weisstein, Eric W. "Polya Enumeration Theorem". MathWorld.
+Frederic Chyzak Enumerating alcohols and other classes of chemical molecules, an example of Pólya theory.
